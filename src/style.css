@@ -1,0 +1,128 @@
+:root {
+  /* text */
+  --color-text-bright:      #f0e8ff;
+  --color-text-primary:     #e8e0f5;
+  --color-text-secondary:   #c5b8e0;
+  --color-text-muted:       #9b7fd4;
+  --color-text-placeholder: #7a6899;
+  --color-text-accent:      #b39ddb;
+  --color-text-highlight:   #d4b8ff;
+  --color-text-meta:        #b0a0cc;
+  --color-white:            #ffffff;
+  --color-error:            #ff6b6b;
+
+  /* borders */
+  --color-border-default:   #b48cff40;
+  --color-border-hover:     #b48cff80;
+  --color-border-focus:     #b48cff99;
+  --color-border-subtle:    #b48cff33;
+  --color-border-action:    #a064ff80;
+
+  /* backgrounds */
+  --color-bg-page:          #1a0a2e;
+  --color-bg-input:         #ffffff12;
+  --color-bg-btn:           #ffffff0d;
+  --color-bg-stat-bar:      #ffffff14;
+  --color-bg-action:        #8c50ff40;
+  --color-bg-action-hover:  #8c50ff80;
+  --color-bg-btn-hover:     #b478ff26;
+
+  /* font sizes */
+  --font-size-h1:   2.5rem;
+  --font-size-body: calc(16rem/16);
+  --font-size-sm:        calc(14rem/16);
+  --font-size-xs:        0.75rem;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+a { text-decoration: none; color: inherit; }
+
+h1, h2 {
+  font-weight: 700;
+  color: var(--color-text-bright);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  text-transform: capitalize;
+}
+
+h2 {
+  font-size: var(--font-size-body);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pokemon-type__badge {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: calc(4rem/16) calc(10rem/16);
+  border-radius: 999px;
+  color: var(--color-white);
+}
+
+.state-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(16rem/16);
+  padding: calc(64rem/16) 0;
+  color: var(--color-text-muted);
+}
+
+.state-center.error {
+  color: var(--color-error);
+}
+
+.loading-spinner {
+  width: calc(40rem/16);
+  height: calc(40rem/16);
+  border: 3px solid var(--color-border-subtle);
+  border-top-color: var(--color-text-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.primary-button {
+  background: var(--color-bg-action);
+  border: 1px solid var(--color-border-action);
+  color: var(--color-text-highlight);
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--color-bg-action-hover);
+}
+
+.primary-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-page); }
+::-webkit-scrollbar-thumb { background: #b48cff4d; border-radius: 3px; }
